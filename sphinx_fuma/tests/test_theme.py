@@ -1,4 +1,6 @@
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -352,6 +354,51 @@ class TestSteps:
         html = (built / "guide.html").read_text()
         steps = html.split('class="fd-steps', 1)[1].split("</div>", 1)[0]
         assert "Pull it down" in steps
+
+    @pytest.mark.parametrize(
+        "extensions",
+        [
+            ["sphinx_design", "sphinx_fuma"],
+            ["sphinx_fuma", "sphinx_design"],
+            ["sphinx_design"],
+        ],
+    )
+    def test_fuma_steps_and_sphinx_design_steps_render_together(self, tmp_path, extensions):
+        pytest.importorskip("sphinx_design.steps")
+        (tmp_path / "conf.py").write_text(f"extensions = {extensions!r}\nhtml_theme = 'fuma'\n")
+        (tmp_path / "index.rst").write_text(
+            """Steps
+=====
+
+.. fuma-steps::
+
+   .. rubric:: Install Fuma
+
+   Install the theme.
+
+.. steps::
+   :start: 3
+
+   .. step:: Install Sphinx Design
+
+      Install the extension.
+"""
+        )
+        out = tmp_path / "_build"
+        result = subprocess.run(
+            [sys.executable, "-m", "sphinx", "-W", "-b", "html", str(tmp_path), str(out)],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, result.stderr
+        html = (out / "index.html").read_text()
+        assert 'class="fd-steps' in html
+        design_steps = re.search(r"<ol\b[^>]*\bsd-steps\b[^>]*>", html)
+        assert design_steps is not None
+        assert 'start="3"' in design_steps[0]
+        assert "Install the theme." in html
+        assert "Install the extension." in html
 
 
 class TestFiles:

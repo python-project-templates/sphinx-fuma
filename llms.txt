@@ -13,7 +13,7 @@
 - [sphinx_fuma._files](autoapi/sphinx_fuma/_files/index.html.md): The files directive.
 - [sphinx_fuma._nav](autoapi/sphinx_fuma/_nav/index.html.md): Structured navigation data for the templates.
 - [sphinx_fuma._options](autoapi/sphinx_fuma/_options/index.html.md): Normalisation of html_theme_options into template-friendly context values.
-- [sphinx_fuma._steps](autoapi/sphinx_fuma/_steps/index.html.md): The steps directive.
+- [sphinx_fuma._steps](autoapi/sphinx_fuma/_steps/index.html.md): The fuma-steps directive.
 
 ## Full documentation
 

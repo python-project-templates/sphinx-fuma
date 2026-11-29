@@ -235,8 +235,9 @@ html:not(.light) {
 <h2>Theme directives<a class="headerlink" href="#theme-directives" title="Link to this heading">¶</a></h2>
 <section id="steps">
 <h3>Steps<a class="headerlink" href="#steps" title="Link to this heading">¶</a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">steps</span></code> directive turns its child headings into a numbered walkthrough.</p>
-<div class="\{steps} docutils">
+<p>The <code class="docutils literal notranslate"><span class="pre">fuma-steps</span></code> directive turns its child headings into a numbered walkthrough.
+If your project uses Sphinx Design 0.8 or later, rename existing heading-based <code class="docutils literal notranslate"><span class="pre">steps</span></code> blocks to <code class="docutils literal notranslate"><span class="pre">fuma-steps</span></code>. Fuma still accepts <code class="docutils literal notranslate"><span class="pre">steps</span></code> when no other extension registers that name.</p>
+<div class="fd-steps docutils container">
 <p class="rubric" id="install-the-package">Install the package</p>
 <p>Add sphinx-fuma to the documentation environment.</p>
 <p class="rubric" id="select-the-theme">Select the theme</p>
@@ -244,7 +245,7 @@ html:not(.light) {
 <p class="rubric" id="build-the-site">Build the site</p>
 <p>Run the normal Sphinx HTML builder.</p>
 </div>
-<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>```{steps}
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>```{fuma-steps}
 <span class="gu">### Install the package</span>
 
 Add sphinx-fuma to the documentation environment.

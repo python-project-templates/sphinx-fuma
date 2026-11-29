@@ -412,7 +412,8 @@ This page renders theme-native directives and commonly used Sphinx content with 
 
 ### Steps
 
-The `steps` directive turns its child headings into a numbered walkthrough.
+The `fuma-steps` directive turns its child headings into a numbered walkthrough.
+If your project uses Sphinx Design 0.8 or later, rename existing heading-based `steps` blocks to `fuma-steps`. Fuma still accepts `steps` when no other extension registers that name.
 
 ### Install the package
 
@@ -427,7 +428,7 @@ Set `html_theme = "fuma"` in `conf.py`.
 Run the normal Sphinx HTML builder.
 
 ```markdown
-```{steps}
+```{fuma-steps}
 ### Install the package
 
 Add sphinx-fuma to the documentation environment.
@@ -659,11 +660,10 @@ Return the `fuma_*` context entries derived from the theme options.
 
 # sphinx_fuma._steps
 
-The `steps` directive.
+The `fuma-steps` directive.
 
-fumadocs renders numbered walkthroughs as a rail of circled step numbers. There
-is no Sphinx equivalent, so a thin container directive marks the region and the
-stylesheet draws the rail from the headings inside it.
+The stylesheet draws a rail of circled step numbers from the headings inside
+the container.
 
 ## Functions
 

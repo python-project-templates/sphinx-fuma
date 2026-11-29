@@ -1,10 +1,9 @@
 # sphinx_fuma._steps
 
-The `steps` directive.
+The `fuma-steps` directive.
 
-fumadocs renders numbered walkthroughs as a rail of circled step numbers. There
-is no Sphinx equivalent, so a thin container directive marks the region and the
-stylesheet draws the rail from the headings inside it.
+The stylesheet draws a rail of circled step numbers from the headings inside
+the container.
 
 ## Functions
 

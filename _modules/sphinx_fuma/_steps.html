@@ -611,15 +611,15 @@ html:not(.light) {
 </nav>
       <div class="fd-prose">
   <h1>Source code for sphinx_fuma._steps</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""The ``steps`` directive.</span>
+<span></span><span class="sd">"""The ``fuma-steps`` directive.</span>
 
-<span class="sd">fumadocs renders numbered walkthroughs as a rail of circled step numbers. There</span>
-<span class="sd">is no Sphinx equivalent, so a thin container directive marks the region and the</span>
-<span class="sd">stylesheet draws the rail from the headings inside it.</span>
+<span class="sd">The stylesheet draws a rail of circled step numbers from the headings inside</span>
+<span class="sd">the container.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">docutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">nodes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst</span><span class="w"> </span><span class="kn">import</span> <span class="n">Directive</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sphinx.util.docutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_directive_registered</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"setup_steps"</span><span class="p">,)</span>
 
@@ -637,10 +637,17 @@ html:not(.light) {
         <span class="k">return</span> <span class="p">[</span><span class="n">container</span><span class="p">]</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_register_steps_alias</span><span class="p">(</span><span class="n">app</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_directive_registered</span><span class="p">(</span><span class="s2">"steps"</span><span class="p">):</span>
+        <span class="n">app</span><span class="o">.</span><span class="n">add_directive</span><span class="p">(</span><span class="s2">"steps"</span><span class="p">,</span> <span class="n">StepsDirective</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="setup_steps">
 <a class="viewcode-back" href="../../autoapi/sphinx_fuma/_steps/index.html#sphinx_fuma._steps.setup_steps">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">setup_steps</span><span class="p">(</span><span class="n">app</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">app</span><span class="o">.</span><span class="n">add_directive</span><span class="p">(</span><span class="s2">"steps"</span><span class="p">,</span> <span class="n">StepsDirective</span><span class="p">)</span></div>
+    <span class="n">app</span><span class="o">.</span><span class="n">add_directive</span><span class="p">(</span><span class="s2">"fuma-steps"</span><span class="p">,</span> <span class="n">StepsDirective</span><span class="p">)</span>
+    <span class="c1"># Wait for all extensions and the HTML theme to register their directives.</span>
+    <span class="n">app</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"builder-inited"</span><span class="p">,</span> <span class="n">_register_steps_alias</span><span class="p">)</span></div>
 
 </pre></div>
 

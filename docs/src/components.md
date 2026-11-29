@@ -8,9 +8,10 @@ This page renders theme-native directives and commonly used Sphinx content with 
 
 ### Steps
 
-The `steps` directive turns its child headings into a numbered walkthrough.
+The `fuma-steps` directive turns its child headings into a numbered walkthrough.
+If your project uses Sphinx Design 0.8 or later, rename existing heading-based `steps` blocks to `fuma-steps`. Fuma still accepts `steps` when no other extension registers that name.
 
-::::\{steps}
+```{fuma-steps}
 
 ### Install the package
 
@@ -23,10 +24,10 @@ Set `html_theme = "fuma"` in `conf.py`.
 ### Build the site
 
 Run the normal Sphinx HTML builder.
-::::
+```
 
 ````markdown
-```{steps}
+```{fuma-steps}
 ### Install the package
 
 Add sphinx-fuma to the documentation environment.

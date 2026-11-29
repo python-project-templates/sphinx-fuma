@@ -1,12 +1,12 @@
-"""The ``steps`` directive.
+"""The ``fuma-steps`` directive.
 
-fumadocs renders numbered walkthroughs as a rail of circled step numbers. There
-is no Sphinx equivalent, so a thin container directive marks the region and the
-stylesheet draws the rail from the headings inside it.
+The stylesheet draws a rail of circled step numbers from the headings inside
+the container.
 """
 
 from docutils import nodes
 from docutils.parsers.rst import Directive
+from sphinx.util.docutils import is_directive_registered
 
 __all__ = ("setup_steps",)
 
@@ -24,5 +24,12 @@ class StepsDirective(Directive):
         return [container]
 
 
+def _register_steps_alias(app) -> None:
+    if not is_directive_registered("steps"):
+        app.add_directive("steps", StepsDirective)
+
+
 def setup_steps(app) -> None:
-    app.add_directive("steps", StepsDirective)
+    app.add_directive("fuma-steps", StepsDirective)
+    # Wait for all extensions and the HTML theme to register their directives.
+    app.connect("builder-inited", _register_steps_alias)
